@@ -17,7 +17,8 @@ repository [loycnet/hydral](https://github.com/loycnet/hydral) until 2026-12-22 
   packages. `npm run generate -- --hydral <path of a checkout of loycnet/hydral>` writes those too
   (`@loyc/hydral/src/react/icons.ts` there). Run it after changing `terminal.json` for one of them
   (`coreIconNames`), or the format of the icons.
-- If `IconData` changes, publish `@loyc/hydral` first, then update it here.
+- Each package's `icon.d.ts` has its own copy of `IconData`, so that the packages do not depend on
+  `@loyc/hydral`. If that type changes, update both copies.
 
 Keep `npm run typecheck` and `npm test` green. `npm run safePublish` publishes both
 packages after those.

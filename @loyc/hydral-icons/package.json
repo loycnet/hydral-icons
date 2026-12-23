@@ -1,6 +1,6 @@
 {
   "name": "@loyc/hydral-icons",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Google's 1000 most popular Material icons as path data, one module per icon, so apps bundle only the icons they import",
   "license": "(MIT AND Apache-2.0)",
   "publishConfig": {
@@ -38,14 +38,6 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "generate": "node scripts/generate.mjs"
-  },
-  "peerDependencies": {
-    "@loyc/hydral": "^0.6.0"
-  },
-  "peerDependenciesMeta": {
-    "@loyc/hydral": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@material-design-icons/svg": "^0.14.15",

@@ -1,11 +1,12 @@
 /// <reference types="vite/client" />
 // Reads the sources of both icon packages, so testpack skips this test ("nontest" in the root
 // package.json).
-import type { IconData } from '@loyc/hydral/react';
+import type CheckCircle from '@loyc/hydral-icons/CheckCircle';
 import { expect, it } from 'vitest';
 
 import { popularCount } from '../scripts/generate.mjs';
 
+type IconData = typeof CheckCircle;
 const icons = import.meta.glob<IconData>('./icons/*.js', { eager: true, import: 'default' });
 const moreIcons = import.meta.glob<IconData>('../../hydral-icons-more/src/icons/*.js',
                                              { eager: true, import: 'default' });

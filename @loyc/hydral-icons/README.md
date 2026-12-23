@@ -32,8 +32,8 @@ and as the icon's `terminalText` (or `terminalEmoji`) in `@loyc/hydral-tui`.
 
 ## Icon data and naming
 
-Each module's default export is an `IconData` (imported from `@loyc/hydral/react` by the `.d.ts`
-declarations, so install `@loyc/hydral` to type them):
+Each module's default export is an object with these properties. Its type fits `IconData` of
+`@loyc/hydral/react`, but the package does not need `@loyc/hydral`:
 
 - `layers`: paths filled with the nonzero rule, bottom first. Omitted `color` uses `currentColor`;
   `color: 'faint'` marks the secondary layer of a two-tone icon (`--h-icon-faint`, default `0.3`).

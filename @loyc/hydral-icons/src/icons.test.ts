@@ -1,4 +1,3 @@
-import type { IconData } from '@loyc/hydral/react';
 import Check from '@loyc/hydral-icons/Check';
 import CheckCircle from '@loyc/hydral-icons/CheckCircle';
 import DeployedCode from '@loyc/hydral-icons/DeployedCode';
@@ -36,8 +35,8 @@ describe('icon modules', () => {
         // 3d_rotation, whose name starts with a digit, which gets the prefix Icon
         expect(Icon3dRotation.layers[0].d).toMatch(/^M7\.53 21\.48/);
     });
-    it('are typed as IconData, through "exports" in package.json', () => {
-        expectTypeOf(CheckCircle).toEqualTypeOf<IconData>();
-        expectTypeOf(Icon3dRotation).toEqualTypeOf<IconData>();
+    it('have the type in icon.d.ts, through "exports" in package.json', () => {
+        expectTypeOf(CheckCircle.layers[0].d).toEqualTypeOf<string>();
+        expectTypeOf(Icon3dRotation).toEqualTypeOf<typeof CheckCircle>();
     });
 });
