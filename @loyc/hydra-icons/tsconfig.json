@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    // Tests of data: no DOM, no Node.js
+    "lib": ["es2022"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // The tests import functions of scripts/generate.mjs
+    "allowJs": true
+  },
+  "include": ["src"],
+  // The icon modules, whose types come from icon.d.ts through "exports" in package.json
+  "exclude": ["src/icons"]
+}

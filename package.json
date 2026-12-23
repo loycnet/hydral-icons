@@ -1,0 +1,25 @@
+{
+  "name": "hydra-icons-workspace",
+  "private": true,
+  "description": "Workspace root of @loyc/hydra-icons and @loyc/hydra-icons-more. It is never published.",
+  "type": "module",
+  "workspaces": [
+    "@loyc/hydra-icons",
+    "@loyc/hydra-icons-more"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck -w @loyc/hydra-icons",
+    "test": "vitest --reporter=dot --watch=false",
+    "generate": "npm run generate -w @loyc/hydra-icons --",
+    "safePublish": "npm whoami && npm run build && npm run typecheck && npm test && npm publish -w @loyc/hydra-icons -w @loyc/hydra-icons-more"
+  },
+  "devDependencies": {
+    "@loyc/hydra": "^0.5.1",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
