@@ -7,7 +7,8 @@ repository [loycnet/hydra](https://github.com/loycnet/hydra) until 2026-12-22 (c
   icon (`@loyc/hydra-icons/CheckCircle`), whose default export is an `IconData` (`terminalText`,
   `terminalEmoji?`, `layers` of `{ d, color? }`, `viewBox?`; a type of `@loyc/hydra/react`, which `m.Icon`
   draws): the 1000 most popular icons in the first, the rest in the second. `src/icons/*.js` are the
-  committed ES modules, which `import` loads as they are, and one `icon.d.ts` types them all.
+  committed ES modules, which are published as they are, and one `icon.d.ts` types them all. So there is
+  no build.
 - `@loyc/hydra-icons/scripts/generate.mjs` (`npm run generate` in the root) writes both packages' modules
   and `names.txt` from the SVG packages in its devDependencies, with terminal text from `terminal.json`
   (`{ "name": [text, stars, emoji?] }`, required for every icon) and popularity from `popularity.json`.
@@ -18,7 +19,7 @@ repository [loycnet/hydra](https://github.com/loycnet/hydra) until 2026-12-22 (c
   (`coreIconNames`), or the format of the icons.
 - If `IconData` changes, publish `@loyc/hydra` first, then update it here.
 
-Keep `npm run build`, `npm run typecheck` and `npm test` green. `npm run safePublish` publishes both
+Keep `npm run typecheck` and `npm test` green. `npm run safePublish` publishes both
 packages after those.
 
 Follow the skill `the-programming-process`

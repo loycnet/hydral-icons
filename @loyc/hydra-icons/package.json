@@ -27,27 +27,17 @@
   "sideEffects": false,
   "exports": {
     "./*": {
-      "import": {
-        "types": "./icon.d.ts",
-        "default": "./src/icons/*.js"
-      },
-      "require": {
-        "types": "./icon.d.cts",
-        "default": "./dist/cjs/icons/*.js"
-      }
+      "types": "./icon.d.ts",
+      "default": "./src/icons/*.js"
     }
   },
   "files": [
     "src/icons",
-    "dist",
-    "icon.d.ts",
-    "icon.d.cts"
+    "icon.d.ts"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "generate": "node scripts/generate.mjs",
-    "prepack": "npm run build"
+    "generate": "node scripts/generate.mjs"
   },
   "peerDependencies": {
     "@loyc/hydra": "^0.5.1"

@@ -8,11 +8,10 @@
     "@loyc/hydra-icons-more"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck -w @loyc/hydra-icons",
     "test": "vitest --reporter=dot --watch=false",
     "generate": "npm run generate -w @loyc/hydra-icons --",
-    "safePublish": "npm whoami && npm run build && npm run typecheck && npm test && npm publish -w @loyc/hydra-icons -w @loyc/hydra-icons-more"
+    "safePublish": "npm whoami && npm run typecheck && npm test && npm publish -w @loyc/hydra-icons -w @loyc/hydra-icons-more"
   },
   "devDependencies": {
     "@loyc/hydra": "^0.5.1",

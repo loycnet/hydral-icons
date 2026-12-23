@@ -7,7 +7,7 @@ The 1,000 most popular of Google's [Material Icons](https://github.com/google/ma
 (outlined) — covering about 90% of usage by Google's numbers — shipped as plain SVG path data with
 no runtime SVG parsing. The other 3,233 icons are in
 [@loyc/hydra-icons-more](https://www.npmjs.com/package/@loyc/hydra-icons-more) with the same module
-naming. Each icon is its own ES module (and CommonJS module), so apps bundle only the icons they
+naming. Each icon is its own ES module, so apps bundle only the icons they
 import, even with bundlers that do not tree-shake (such as React Native's Metro).
 
 ## Install

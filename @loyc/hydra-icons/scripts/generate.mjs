@@ -84,8 +84,8 @@ export function splitByPopularity(icons, popularity, count) {
     return [byPopularity.slice(0, count), byPopularity.slice(count)].map(part => part.sort(compareNames));
 }
 
-/** Formats an icon as the text of an ES module whose default export is its IconData. Bundlers and
- *  scripts/build.mjs read nothing else, so it stays this minimal. */
+/** Formats an icon as the text of an ES module whose default export is its IconData. It stays this
+ *  minimal, since it is published as it is. */
 export function formatModule(icon) {
     return `export default${formatObject(getIconData(icon))}\n`;
 }

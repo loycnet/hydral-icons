@@ -6,7 +6,7 @@ The 3,233 icons of Google's [Material Icons](https://github.com/google/material-
 (two-tone) and the [Material Symbols](https://fonts.google.com/icons) that Material Icons lacks
 (outlined) beyond the 1,000 most popular in
 [@loyc/hydra-icons](https://www.npmjs.com/package/@loyc/hydra-icons). Each icon is shipped as its
-own ES module (and CommonJS module) of plain SVG path data, so apps bundle only the icons they
+own ES module of plain SVG path data, so apps bundle only the icons they
 import.
 
 ## Install
