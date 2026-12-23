@@ -1,13 +1,13 @@
 /// <reference types="vite/client" />
 // Reads the sources of both icon packages, so testpack skips this test ("nontest" in the root
 // package.json).
-import type { IconData } from '@loyc/hydra/react';
+import type { IconData } from '@loyc/hydral/react';
 import { expect, it } from 'vitest';
 
 import { popularCount } from '../scripts/generate.mjs';
 
 const icons = import.meta.glob<IconData>('./icons/*.js', { eager: true, import: 'default' });
-const moreIcons = import.meta.glob<IconData>('../../hydra-icons-more/src/icons/*.js',
+const moreIcons = import.meta.glob<IconData>('../../hydral-icons-more/src/icons/*.js',
                                              { eager: true, import: 'default' });
 
 it('every icon module exports an object with terminal text and paths', () => {
@@ -21,7 +21,7 @@ it('every icon module exports an object with terminal text and paths', () => {
     }
 });
 
-it(`puts the ${popularCount} most popular icons in @loyc/hydra-icons and the rest in -more`, () => {
+it(`puts the ${popularCount} most popular icons in @loyc/hydral-icons and the rest in -more`, () => {
     const getModuleNames = (paths: object) => Object.keys(paths).map(path => path.split('/').at(-1));
     const moreNames = getModuleNames(moreIcons);
     expect(getModuleNames(icons)).toHaveLength(popularCount);

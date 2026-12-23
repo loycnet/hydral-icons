@@ -1,39 +1,39 @@
-# @loyc/hydra-icons: Material icons as path data
+# @loyc/hydral-icons: Material icons as path data
 
-[Homepage, with live demos](https://hydra.loyc.net) · [Manual](https://hydra.loyc.net/introduction)
+[Homepage, with live demos](https://hydral.loyc.net) · [Manual](https://hydral.loyc.net/introduction)
 
 The 1,000 most popular of Google's [Material Icons](https://github.com/google/material-design-icons)
 (two-tone) and the [Material Symbols](https://fonts.google.com/icons) that Material Icons lacks
 (outlined) — covering about 90% of usage by Google's numbers — shipped as plain SVG path data with
 no runtime SVG parsing. The other 3,233 icons are in
-[@loyc/hydra-icons-more](https://www.npmjs.com/package/@loyc/hydra-icons-more) with the same module
+[@loyc/hydral-icons-more](https://www.npmjs.com/package/@loyc/hydral-icons-more) with the same module
 naming. Each icon is its own ES module, so apps bundle only the icons they
 import, even with bundlers that do not tree-shake (such as React Native's Metro).
 
 ## Install
 
 ```sh
-npm install @loyc/hydra-icons
+npm install @loyc/hydral-icons
 ```
 
 ## Minimal example
 
 ```tsx
-import CheckCircle from '@loyc/hydra-icons/CheckCircle';
-import { m } from '@loyc/hydra/react';
+import CheckCircle from '@loyc/hydral-icons/CheckCircle';
+import { m } from '@loyc/hydral/react';
 
 <m.Icon icon={CheckCircle}/>                           // hidden from screen readers
 <m.Icon icon={CheckCircle} aria-label="Done" size={32}/>
 ```
 
-`m.Icon` from [@loyc/hydra](https://www.npmjs.com/package/@loyc/hydra) draws an icon in the color
+`m.Icon` from [@loyc/hydral](https://www.npmjs.com/package/@loyc/hydral) draws an icon in the color
 of the surrounding text in any head: as an SVG drawing in the HTML, MUI, and React Native heads,
-and as the icon's `terminalText` (or `terminalEmoji`) in `@loyc/hydra-tui`.
+and as the icon's `terminalText` (or `terminalEmoji`) in `@loyc/hydral-tui`.
 
 ## Icon data and naming
 
-Each module's default export is an `IconData` (imported from `@loyc/hydra/react` by the `.d.ts`
-declarations, so install `@loyc/hydra` to type them):
+Each module's default export is an `IconData` (imported from `@loyc/hydral/react` by the `.d.ts`
+declarations, so install `@loyc/hydral` to type them):
 
 - `layers`: paths filled with the nonzero rule, bottom first. Omitted `color` uses `currentColor`;
   `color: 'faint'` marks the secondary layer of a two-tone icon (`--h-icon-faint`, default `0.3`).
@@ -45,9 +45,9 @@ Module names are the Material names in PascalCase (`check_circle` -> `CheckCircl
 would start with a digit get the prefix `Icon` (`3d_rotation` -> `Icon3dRotation`, `10k` ->
 `Icon10k`). Material Icons' `addchart` is omitted because its PascalCase name would collide with
 `add_chart` (`AddChart`). See
-[names.txt](https://github.com/loycnet/hydra-icons/blob/master/@loyc/hydra-icons/names.txt) for the full
-list, [AGENTS.md](https://github.com/loycnet/hydra-icons/blob/master/AGENTS.md) to regenerate
-icons from source, and [Hydra's manual](https://hydra.loyc.net/introduction) for the full documentation.
+[names.txt](https://github.com/loycnet/hydral-icons/blob/master/@loyc/hydral-icons/names.txt) for the full
+list, [AGENTS.md](https://github.com/loycnet/hydral-icons/blob/master/AGENTS.md) to regenerate
+icons from source, and [Hydral's manual](https://hydral.loyc.net/introduction) for the full documentation.
 
 ## License
 

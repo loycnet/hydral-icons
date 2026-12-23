@@ -1,6 +1,6 @@
 {
-  "name": "@loyc/hydra-icons",
-  "version": "0.5.2",
+  "name": "@loyc/hydral-icons",
+  "version": "0.6.0",
   "description": "Google's 1000 most popular Material icons as path data, one module per icon, so apps bundle only the icons they import",
   "license": "(MIT AND Apache-2.0)",
   "publishConfig": {
@@ -9,11 +9,11 @@
   "author": "David Piepgrass",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/loycnet/hydra-icons.git",
-    "directory": "@loyc/hydra-icons"
+    "url": "git+https://github.com/loycnet/hydral-icons.git",
+    "directory": "@loyc/hydral-icons"
   },
-  "bugs": "https://github.com/loycnet/hydra-icons/issues",
-  "homepage": "https://hydra.loyc.net",
+  "bugs": "https://github.com/loycnet/hydral-icons/issues",
+  "homepage": "https://hydral.loyc.net",
   "keywords": [
     "icons",
     "material",
@@ -40,10 +40,10 @@
     "generate": "node scripts/generate.mjs"
   },
   "peerDependencies": {
-    "@loyc/hydra": "^0.5.1"
+    "@loyc/hydral": "^0.6.0"
   },
   "peerDependenciesMeta": {
-    "@loyc/hydra": {
+    "@loyc/hydral": {
       "optional": true
     }
   },

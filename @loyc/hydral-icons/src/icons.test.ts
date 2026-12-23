@@ -1,9 +1,9 @@
-import type { IconData } from '@loyc/hydra/react';
-import Check from '@loyc/hydra-icons/Check';
-import CheckCircle from '@loyc/hydra-icons/CheckCircle';
-import DeployedCode from '@loyc/hydra-icons/DeployedCode';
-import Search from '@loyc/hydra-icons/Search';
-import Icon3dRotation from '@loyc/hydra-icons-more/Icon3dRotation';
+import type { IconData } from '@loyc/hydral/react';
+import Check from '@loyc/hydral-icons/Check';
+import CheckCircle from '@loyc/hydral-icons/CheckCircle';
+import DeployedCode from '@loyc/hydral-icons/DeployedCode';
+import Search from '@loyc/hydral-icons/Search';
+import Icon3dRotation from '@loyc/hydral-icons-more/Icon3dRotation';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 describe('icon modules', () => {
@@ -31,7 +31,7 @@ describe('icon modules', () => {
             expect(n).toBeLessThan(960);
         }
     });
-    it('are in @loyc/hydra-icons if popular, and in @loyc/hydra-icons-more otherwise', () => {
+    it('are in @loyc/hydral-icons if popular, and in @loyc/hydral-icons-more otherwise', () => {
         expect(Search.layers.length).toBeGreaterThan(0);
         // 3d_rotation, whose name starts with a digit, which gets the prefix Icon
         expect(Icon3dRotation.layers[0].d).toMatch(/^M7\.53 21\.48/);

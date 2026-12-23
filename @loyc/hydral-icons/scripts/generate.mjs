@@ -1,12 +1,12 @@
-// Generates the icon modules (src/icons/*.js) and names.txt of @loyc/hydra-icons, which gets the
-// `popularCount` most popular icons, and of @loyc/hydra-icons-more, which gets the rest, from the
+// Generates the icon modules (src/icons/*.js) and names.txt of @loyc/hydral-icons, which gets the
+// `popularCount` most popular icons, and of @loyc/hydral-icons-more, which gets the rest, from the
 // SVG files of Google's Material Icons (two-tone) and Material Symbols (outlined, only names that
 // Material Icons lacks), with the terminal text of terminal.json and the popularity of
 // popularity.json. Run it with `npm run generate` in the root.
 //
-// `npm run generate -- --hydra ../../../hydra` also writes the copies of the icons that the widgets of
-// @loyc/hydra draw (`coreIconNames`) in a checkout of the repository loycnet/hydra. A relative path
-// starts at the folder @loyc/hydra-icons.
+// `npm run generate -- --hydral ../../../hydral` also writes the copies of the icons that the widgets of
+// @loyc/hydral draw (`coreIconNames`) in a checkout of the repository loycnet/hydral. A relative path
+// starts at the folder @loyc/hydral-icons.
 //
 // `npm run generate -- --popularity <icons.json> <symbols.json>` instead
 // rewrites popularity.json from Google's metadata of Material Icons
@@ -17,13 +17,13 @@ import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** How many of the most popular icons go in @loyc/hydra-icons; @loyc/hydra-icons-more gets the
+/** How many of the most popular icons go in @loyc/hydral-icons; @loyc/hydral-icons-more gets the
  *  rest. Google's numbers say that the 1000 most popular get about 90% of the use. */
 export const popularCount = 1000;
-/** The icons that core's widgets draw, which @loyc/hydra/src/react/icons.ts copies, so that
- *  @loyc/hydra does not depend on the icon packages */
+/** The icons that core's widgets draw, which @loyc/hydral/src/react/icons.ts copies, so that
+ *  @loyc/hydral does not depend on the icon packages */
 const coreIconNames = ['arrow_drop_down', 'calendar_today', 'schedule', 'visibility', 'visibility_off'];
-/** The color role of the opacity-.3 layer of a two-tone icon (see IconColor in @loyc/hydra/react) */
+/** The color role of the opacity-.3 layer of a two-tone icon (see IconColor in @loyc/hydral/react) */
 const faintColor = 'faint';
 /** The folder of the @loyc packages, from this package's folder, which npm runs scripts in */
 const packagesFolder = '../';
@@ -35,12 +35,12 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     if (option === '--popularity')
         writePopularity(...paths);
     else
-        generate(option === '--hydra' ? paths[0] : undefined);
+        generate(option === '--hydral' ? paths[0] : undefined);
     for (const [note, names] of Object.entries(notes))
         console.log(`  ${note}: ${names.length} (${names.slice(0, 8).join(', ')}${names.length > 8 ? ', ...' : ''})`);
 }
 
-function generate(hydraFolder) {
+function generate(hydralFolder) {
     const terminal = readJson('terminal.json');
     const popularity = readJson('popularity.json');
     const { iconsFolder, symbolsFolder, iconNames, symbolNames } = listSvgs();
@@ -49,18 +49,18 @@ function generate(hydraFolder) {
         ...symbolNames.map(name => ({ name, source: 'symbols', ...readIcon(symbolsFolder, name) })),
     ].map(icon => ({ ...icon, moduleName: getModuleName(icon.name) }))), terminal);
     for (const icon of icons.filter(icon => !(icon.name in popularity)))
-        addNote('not in popularity.json (so in @loyc/hydra-icons-more)', icon.name);
+        addNote('not in popularity.json (so in @loyc/hydral-icons-more)', icon.name);
     for (const name of Object.keys(terminal).filter(name => !icons.some(icon => icon.name === name)))
         addNote('terminal.json names no such icon', name);
 
     const [popular, more] = splitByPopularity(icons, popularity, popularCount);
-    writePackage('hydra-icons', popular);
-    writePackage('hydra-icons-more', more);
-    if (hydraFolder)
-        writeCoreIcons(hydraFolder, icons.filter(icon => coreIconNames.includes(icon.name)));
+    writePackage('hydral-icons', popular);
+    writePackage('hydral-icons-more', more);
+    if (hydralFolder)
+        writeCoreIcons(hydralFolder, icons.filter(icon => coreIconNames.includes(icon.name)));
     const countFrom = source => icons.filter(icon => icon.source === source).length;
-    console.log(`Wrote ${icons.length} modules (${popular.length} in @loyc/hydra-icons, ${more.length} in `
-        + `@loyc/hydra-icons-more): ${countFrom('icons')} from Material Icons (two-tone), `
+    console.log(`Wrote ${icons.length} modules (${popular.length} in @loyc/hydral-icons, ${more.length} in `
+        + `@loyc/hydral-icons-more): ${countFrom('icons')} from Material Icons (two-tone), `
         + `${countFrom('symbols')} from Material Symbols (outlined)`);
 }
 
@@ -107,12 +107,12 @@ function writePackage(packageName, icons) {
         + icons.map(icon => `${icon.name} ${icon.moduleName} ${icon.source}\n`).join(''));
 }
 
-/** Writes src/react/icons.ts of @loyc/hydra, which exports each icon as its module name. */
-function writeCoreIcons(hydraFolder, icons) {
-    const header = '// Generated by the repository loycnet/hydra-icons (its AGENTS.md says how): copies of Material icons\n'
-        + "// (Apache License 2.0) that core's widgets draw, so that @loyc/hydra does not depend on the\n"
+/** Writes src/react/icons.ts of @loyc/hydral, which exports each icon as its module name. */
+function writeCoreIcons(hydralFolder, icons) {
+    const header = '// Generated by the repository loycnet/hydral-icons (its AGENTS.md says how): copies of Material icons\n'
+        + "// (Apache License 2.0) that core's widgets draw, so that @loyc/hydral does not depend on the\n"
         + "// icon packages.\nimport type { IconData } from './contracts.js';\n\n";
-    writeFileSync(hydraFolder + '/@loyc/hydra/src/react/icons.ts', header + icons.map(icon =>
+    writeFileSync(hydralFolder + '/@loyc/hydral/src/react/icons.ts', header + icons.map(icon =>
         `export const ${icon.moduleName}: IconData = ${formatObject(getIconData(icon))};\n`).join(''));
 }
 

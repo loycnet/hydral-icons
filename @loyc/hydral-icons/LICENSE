@@ -1,4 +1,4 @@
-The code of @loyc/hydra-icons (scripts/, icon.d.ts and icon.d.cts) is under the MIT License
+The code of @loyc/hydral-icons (scripts/, icon.d.ts and icon.d.cts) is under the MIT License
 below. The icon data (src/icons/, and the modules built from it in dist/*/icons/) comes from
 Google's Material Icons and Material Symbols, under the Apache License 2.0 further below.
 scripts/generate.mjs derived each icon module from Google's SVG files by extracting their path

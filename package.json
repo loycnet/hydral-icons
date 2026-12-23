@@ -1,20 +1,20 @@
 {
-  "name": "hydra-icons-workspace",
+  "name": "hydral-icons-workspace",
   "private": true,
-  "description": "Workspace root of @loyc/hydra-icons and @loyc/hydra-icons-more. It is never published.",
+  "description": "Workspace root of @loyc/hydral-icons and @loyc/hydral-icons-more. It is never published.",
   "type": "module",
   "workspaces": [
-    "@loyc/hydra-icons",
-    "@loyc/hydra-icons-more"
+    "@loyc/hydral-icons",
+    "@loyc/hydral-icons-more"
   ],
   "scripts": {
-    "typecheck": "npm run typecheck -w @loyc/hydra-icons",
+    "typecheck": "npm run typecheck -w @loyc/hydral-icons",
     "test": "vitest --reporter=dot --watch=false",
-    "generate": "npm run generate -w @loyc/hydra-icons --",
-    "safePublish": "npm whoami && npm run typecheck && npm test && npm publish -w @loyc/hydra-icons -w @loyc/hydra-icons-more"
+    "generate": "npm run generate -w @loyc/hydral-icons --",
+    "safePublish": "npm whoami && npm run typecheck && npm test && npm publish -w @loyc/hydral-icons -w @loyc/hydral-icons-more"
   },
   "devDependencies": {
-    "@loyc/hydra": "^0.5.1",
+    "@loyc/hydral": "^0.6.0",
     "@types/react": "^19.3.4",
     "react": "^19.3.0",
     "typescript": "^5.9.3",
