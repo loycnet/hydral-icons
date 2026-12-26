@@ -4,14 +4,16 @@
 // Material Icons lacks), with the terminal text of terminal.json and the popularity of
 // popularity.json. Run it with `npm run generate` in the root.
 //
-// `npm run generate -- --hydral ../../../hydral` also writes the copies of the icons that the widgets of
-// @loyc/hydral draw (`coreIconNames`) in a checkout of the repository loycnet/hydral. A relative path
-// starts at the folder @loyc/hydral-icons.
+// `npm run generate -- --hydral ../../../hydral` also writes, in a checkout of the repository
+// loycnet/hydral, the copies of the icons that the widgets of @loyc/hydral draw (`coreIconNames`), and
+// what the manual's icon page knows about each icon besides its data (`writeManualIconInfo`). A
+// relative path starts at the folder @loyc/hydral-icons.
 //
 // `npm run generate -- --popularity <icons.json> <symbols.json>` instead
 // rewrites popularity.json from Google's metadata of Material Icons
 // (https://fonts.google.com/metadata/icons) and Material Symbols
 // (https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=1), saved as files.
+// `npm run generate -- --tags <icons.json> <symbols.json>` rewrites tags.json from the same files.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
@@ -34,6 +36,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const [option, ...paths] = process.argv.slice(2);
     if (option === '--popularity')
         writePopularity(...paths);
+    else if (option === '--tags')
+        writeTags(...paths);
     else
         generate(option === '--hydral' ? paths[0] : undefined);
     for (const [note, names] of Object.entries(notes))
@@ -56,8 +60,10 @@ function generate(hydralFolder) {
     const [popular, more] = splitByPopularity(icons, popularity, popularCount);
     writePackage('hydral-icons', popular);
     writePackage('hydral-icons-more', more);
-    if (hydralFolder)
+    if (hydralFolder) {
         writeCoreIcons(hydralFolder, icons.filter(icon => coreIconNames.includes(icon.name)));
+        writeManualIconInfo(hydralFolder, sortByPopularity(icons, popularity), terminal);
+    }
     const countFrom = source => icons.filter(icon => icon.source === source).length;
     console.log(`Wrote ${icons.length} modules (${popular.length} in @loyc/hydral-icons, ${more.length} in `
         + `@loyc/hydral-icons-more): ${countFrom('icons')} from Material Icons (two-tone), `
@@ -79,9 +85,16 @@ export function addTerminalText(icons, terminal) {
 /** Splits icons into the `count` most popular, by `popularity` (`{ name: number }`, 0 for names it
  *  lacks), and the rest, each sorted by name. */
 export function splitByPopularity(icons, popularity, count) {
-    const byPopularity = icons.toSorted((a, b) => (popularity[b.name] ?? 0) - (popularity[a.name] ?? 0)
-        || compareNames(a, b));
+    const byPopularity = sortByPopularity(icons, popularity);
     return [byPopularity.slice(0, count), byPopularity.slice(count)].map(part => part.sort(compareNames));
+}
+
+/** Gets the words that the manual's search finds an icon by, besides those of its name: the
+ *  distinct words of its tags, in lowercase. */
+export function getSearchWords(name, tags) {
+    const nameWords = name.split('_');
+    const words = tags.flatMap(tag => tag.toLowerCase().split(/[^\p{L}\p{N}]+/u));
+    return [...new Set(words)].filter(word => word && !nameWords.includes(word));
 }
 
 /** Formats an icon as the text of an ES module whose default export is its IconData. It stays this
@@ -116,6 +129,31 @@ function writeCoreIcons(hydralFolder, icons) {
         `export const ${icon.moduleName}: IconData = ${formatObject(getIconData(icon))};\n`).join(''));
 }
 
+/** Writes iconInfo.json of Hydral's manual, `{ moduleName: [name, stars, search words] }`: what its
+ *  icon page knows about each icon that the published packages do not say. The icons keep their
+ *  order, the most popular first, in which the page shows them. */
+function writeManualIconInfo(hydralFolder, icons, terminal) {
+    const tags = readJson('tags.json');
+    const info = icons.map(({ name, moduleName }) =>
+        [moduleName, [name.replaceAll('_', ' '), terminal[name][1], getSearchWords(name, tags[name] ?? []).join(' ')]]);
+    writeFileSync(hydralFolder + '/manual/src/icons/iconInfo.json', formatJsonLines(info));
+}
+
+/** Writes tags.json, `{ name: tags }` for each icon name of the SVG packages that has tags, from
+ *  Google's metadata files, joining the tags of icons that they list more than once. */
+function writeTags(...files) {
+    const metadata = Object.groupBy(files.flatMap(file => readMetadata(file)), icon => icon.name);
+    const { iconNames, symbolNames } = listSvgs();
+    const entries = [...iconNames, ...symbolNames].sort().flatMap(name => {
+        const tags = [...new Set((metadata[name] ?? []).flatMap(icon => icon.tags))].sort();
+        if (!tags.length)
+            addNote('has no tags', name);
+        return tags.length ? [[name, tags]] : [];
+    });
+    writeFileSync('tags.json', formatJsonLines(entries));
+    console.log(`Wrote the tags of ${entries.length} icons`);
+}
+
 /** Writes popularity.json, `{ name: popularity }` for each icon name of the SVG packages, from
  *  Google's metadata files: the number of Material Symbols where it has the name, else that of
  *  Material Icons, scaled to the Symbols' numbers, which are about 5 times smaller for the same
@@ -129,20 +167,29 @@ function writePopularity(iconsFile, symbolsFile) {
     const sum = map => shared.reduce((total, name) => total + map.get(name), 0);
     const iconsScale = sum(symbols) / sum(icons);
     const { iconNames, symbolNames } = listSvgs();
-    const lines = [...iconNames, ...symbolNames].sort().flatMap(name => {
+    const entries = [...iconNames, ...symbolNames].sort().flatMap(name => {
         const popularity = symbols.get(name)
             ?? (icons.has(name) ? Math.round(icons.get(name) * iconsScale) : undefined);
         if (popularity === undefined)
             addNote('in no metadata (so left out)', name);
-        return popularity === undefined ? [] : [`  ${JSON.stringify(name)}: ${popularity}`];
+        return popularity === undefined ? [] : [[name, popularity]];
     });
-    writeFileSync('popularity.json', `{\n${lines.join(',\n')}\n}\n`);
-    console.log(`Wrote the popularity of ${lines.length} icons`);
+    writeFileSync('popularity.json', formatJsonLines(entries));
+    console.log(`Wrote the popularity of ${entries.length} icons`);
 
     function readPopularity(file, isIncluded) {
-        const { icons } = JSON.parse(readFileSync(file, 'utf8').replace(/^\)\]\}'/, ''));
-        return new Map(icons.filter(isIncluded).map(icon => [icon.name, icon.popularity]));
+        return new Map(readMetadata(file).filter(isIncluded).map(icon => [icon.name, icon.popularity]));
     }
+}
+
+/** Reads the icons in a metadata file of Google's, which starts with )]}' */
+function readMetadata(file) {
+    return JSON.parse(readFileSync(file, 'utf8').replace(/^\)\]\}'/, '')).icons;
+}
+
+/** Formats `[key, value]` pairs as a JSON object with a line for each */
+function formatJsonLines(entries) {
+    return `{\n${entries.map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')}\n}\n`;
 }
 
 /** Lists the names of the SVG files of Material Icons and those of Material Symbols that Material
@@ -262,6 +309,11 @@ function formatPath(items) {
     const formatNumber = n => ' ' + String(+n.toFixed(3)).replace(/^(-?)0\./, '$1.');
     return items.map(item => typeof item === 'number' ? formatNumber(item) : item)
         .join('').replace(/([a-z]) /gi, '$1').replace(/ -/g, '-');
+}
+
+/** Gets the icons, the most popular first, and those that are equally popular by name */
+function sortByPopularity(icons, popularity) {
+    return icons.toSorted((a, b) => (popularity[b.name] ?? 0) - (popularity[a.name] ?? 0) || compareNames(a, b));
 }
 
 function compareNames(a, b) {
