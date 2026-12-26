@@ -2,7 +2,7 @@
 // ("nontest" in the root package.json).
 import { describe, expect, it } from 'vitest';
 
-import { addTerminalText, formatModule, getSearchWords, splitByPopularity } from '../scripts/generate.mjs';
+import { addTerminalText, formatModule, getSynonyms, splitByPopularity } from '../scripts/generate.mjs';
 
 const layers = [{ d: 'M0 0h24v24z' }];
 
@@ -25,8 +25,8 @@ describe('the generator', () => {
         // Ties go to the name that sorts first, and a name without popularity has 0
         expect(parts.map(part => part.map(icon => icon.name))).toEqual([['alarm', 'dog'], ['bolt', 'cake']]);
     });
-    it("gets the distinct words of an icon's tags that its name lacks, for the manual's search", () => {
-        expect(getSearchWords('delete_forever', ['Trash', 'delete', 'get rid of', 'application--trash']))
-            .toEqual(['trash', 'get', 'rid', 'of', 'application']);
+    it('fails if synonyms.json lacks an icon', () => {
+        expect(getSynonyms('delete', { delete: 'trash bin' })).toBe('trash bin');
+        expect(() => getSynonyms('cake', { delete: 'trash bin' })).toThrow('lacks the synonyms of cake');
     });
 });

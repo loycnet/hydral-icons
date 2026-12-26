@@ -13,7 +13,6 @@
 // rewrites popularity.json from Google's metadata of Material Icons
 // (https://fonts.google.com/metadata/icons) and Material Symbols
 // (https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=1), saved as files.
-// `npm run generate -- --tags <icons.json> <symbols.json>` rewrites tags.json from the same files.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
@@ -36,8 +35,6 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const [option, ...paths] = process.argv.slice(2);
     if (option === '--popularity')
         writePopularity(...paths);
-    else if (option === '--tags')
-        writeTags(...paths);
     else
         generate(option === '--hydral' ? paths[0] : undefined);
     for (const [note, names] of Object.entries(notes))
@@ -89,12 +86,11 @@ export function splitByPopularity(icons, popularity, count) {
     return [byPopularity.slice(0, count), byPopularity.slice(count)].map(part => part.sort(compareNames));
 }
 
-/** Gets the words that the manual's search finds an icon by, besides those of its name: the
- *  distinct words of its tags, in lowercase. */
-export function getSearchWords(name, tags) {
-    const nameWords = name.split('_');
-    const words = tags.flatMap(tag => tag.toLowerCase().split(/[^\p{L}\p{N}]+/u));
-    return [...new Set(words)].filter(word => word && !nameWords.includes(word));
+/** Gets the synonyms of an icon from `synonyms` (`{ name: 'word word' }`). Throws if it has none. */
+export function getSynonyms(name, synonyms) {
+    if (!synonyms[name])
+        throw new Error(`synonyms.json lacks the synonyms of ${name}. AGENTS.md says how to choose them.`);
+    return synonyms[name];
 }
 
 /** Formats an icon as the text of an ES module whose default export is its IconData. It stays this
@@ -129,29 +125,14 @@ function writeCoreIcons(hydralFolder, icons) {
         `export const ${icon.moduleName}: IconData = ${formatObject(getIconData(icon))};\n`).join(''));
 }
 
-/** Writes iconInfo.json of Hydral's manual, `{ moduleName: [name, stars, search words] }`: what its
+/** Writes iconInfo.json of Hydral's manual, `{ moduleName: [name, stars, synonyms] }`: what its
  *  icon page knows about each icon that the published packages do not say. The icons keep their
  *  order, the most popular first, in which the page shows them. */
 function writeManualIconInfo(hydralFolder, icons, terminal) {
-    const tags = readJson('tags.json');
+    const synonyms = readJson('synonyms.json');
     const info = icons.map(({ name, moduleName }) =>
-        [moduleName, [name.replaceAll('_', ' '), terminal[name][1], getSearchWords(name, tags[name] ?? []).join(' ')]]);
+        [moduleName, [name.replaceAll('_', ' '), terminal[name][1], getSynonyms(name, synonyms)]]);
     writeFileSync(hydralFolder + '/manual/src/icons/iconInfo.json', formatJsonLines(info));
-}
-
-/** Writes tags.json, `{ name: tags }` for each icon name of the SVG packages that has tags, from
- *  Google's metadata files, joining the tags of icons that they list more than once. */
-function writeTags(...files) {
-    const metadata = Object.groupBy(files.flatMap(file => readMetadata(file)), icon => icon.name);
-    const { iconNames, symbolNames } = listSvgs();
-    const entries = [...iconNames, ...symbolNames].sort().flatMap(name => {
-        const tags = [...new Set((metadata[name] ?? []).flatMap(icon => icon.tags))].sort();
-        if (!tags.length)
-            addNote('has no tags', name);
-        return tags.length ? [[name, tags]] : [];
-    });
-    writeFileSync('tags.json', formatJsonLines(entries));
-    console.log(`Wrote the tags of ${entries.length} icons`);
 }
 
 /** Writes popularity.json, `{ name: popularity }` for each icon name of the SVG packages, from
