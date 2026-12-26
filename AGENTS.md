@@ -15,7 +15,7 @@ repository [loycnet/hydral](https://github.com/loycnet/hydral) until 2026-12-22 
   Its top comment says how to refresh `popularity.json` from Google's metadata.
 - Hydral's widgets draw a few icons of their own, copied so that `@loyc/hydral` does not depend on these
   packages. `npm run generate -- --hydral <path of a checkout of loycnet/hydral>` writes those too
-  (`@loyc/hydral/src/react/icons.ts` there). Run it after changing `terminal.json` for one of them
+  (`@loyc/hydral/src/react/contracts/icons.ts` there). Run it after changing `terminal.json` for one of them
   (`coreIconNames`), or the format of the icons.
 - Each package's `icon.d.ts` has its own copy of `IconData`, so that the packages do not depend on
   `@loyc/hydral`. If that type changes, update both copies.
